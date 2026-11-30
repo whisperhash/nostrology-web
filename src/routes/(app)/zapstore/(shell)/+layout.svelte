@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import PillBar from '$lib/components/PillBar.svelte';
+	import ZapstoreV2Notice from '$lib/components/ZapstoreV2Notice.svelte';
 	import { pillAt } from '$lib/slug-table';
 	import { ZAPSTORE_SLUGS } from '$lib/slug-tables/zapstore';
 
@@ -11,6 +12,11 @@
 </script>
 
 <div class="space-y-6">
+	<!-- First in the layout both pills' pages share, above the heading; one stored dismissal
+	     covers both pages. Once dismissed it renders no element at all, so space-y-6 leaves the
+	     heading where it was before. -->
+	<ZapstoreV2Notice />
+
 	<div class="flex items-center gap-3">
 		<img src="/zapstore/ic_launcher.png" alt="" class="w-10 h-10 rounded-lg" />
 		<h1 class="text-3xl font-bold text-white">Zapstore</h1>
